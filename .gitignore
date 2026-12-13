@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Environment variables & local secrets
+.env
+.env.*
+!.env.example
+
+# Playwright artifacts & logs
+test-results/
+playwright-report/
+playwright/.cache/
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
