@@ -2,9 +2,9 @@ name: Update ActiveSG Capacity Cache
 
 on:
   schedule:
-    # Runs every 5 minutes (free unlimited minutes on public repos)
+    # Runs every 5 minutes
     - cron: "*/5 * * * *"
-  workflow_dispatch: # Lets you click "Run workflow" manually to test
+  workflow_dispatch: # Lets you test manually
 
 jobs:
   scrape:
@@ -13,14 +13,14 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v4
         with:
-          node-version: "24"
+          node-version: "20"
 
-      - name: Install dependencies & Firefox
+      - name: Install dependencies & Playwright Firefox
         run: |
           npm install playwright @supabase/supabase-js
           npx playwright install --with-deps firefox
